@@ -101,6 +101,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 15px 0;
+            position: relative;
         }
 
         .logo {
@@ -170,10 +171,13 @@
             display: none;
             font-size: 1.5rem;
             cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--cinza-escuro);
         }
 
         .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23424242"/></svg>');
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
             background-size: cover;
             background-position: center;
             color: var(--branco);
@@ -534,8 +538,8 @@
 
         .admin-panel {
             position: fixed;
-            top: 10px;
-            right: 10px;
+            top: 80px;
+            right: 20px;
             z-index: 10000;
         }
 
@@ -547,6 +551,7 @@
             border-radius: 5px;
             cursor: pointer;
             font-size: 0.9rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
 
         .modal {
@@ -600,6 +605,7 @@
             display: flex;
             margin-bottom: 20px;
             border-bottom: 1px solid #ddd;
+            flex-wrap: wrap;
         }
 
         .tab-btn {
@@ -608,6 +614,7 @@
             border: none;
             cursor: pointer;
             border-bottom: 3px solid transparent;
+            white-space: nowrap;
         }
 
         .tab-btn.active {
@@ -671,6 +678,42 @@
             display: none;
         }
 
+        /* Estilos para o botão de upload de imagem */
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-input-btn {
+            display: block;
+            padding: 10px 15px;
+            background: var(--laranja);
+            color: white;
+            text-align: center;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .file-input-btn:hover {
+            background: var(--vermelho);
+        }
+
+        /* Menu Mobile Corrigido */
         @media (max-width: 768px) {
             .header-container {
                 flex-direction: column;
@@ -679,22 +722,47 @@
             
             .logo {
                 margin-bottom: 15px;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            nav {
+                width: 100%;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
             }
             
             nav ul {
                 flex-direction: column;
                 text-align: center;
+                width: 100%;
             }
             
             nav ul li {
-                margin: 10px 0;
+                margin: 0;
+                width: 100%;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 12px 0;
+                border-bottom: 1px solid #eee;
+                width: 100%;
+            }
+            
+            nav ul li:last-child a {
+                border-bottom: none;
             }
             
             .mobile-menu {
                 display: block;
                 position: absolute;
-                top: 20px;
-                right: 20px;
+                top: 15px;
+                right: 15px;
+                z-index: 1001;
             }
             
             .footer-content {
@@ -709,6 +777,7 @@
             .hero-buttons {
                 flex-direction: column;
                 align-items: center;
+                gap: 15px;
             }
             
             .sobre-content {
@@ -717,6 +786,50 @@
             
             .contato-container {
                 flex-direction: column;
+            }
+            
+            .admin-panel {
+                top: 70px;
+                right: 15px;
+                z-index: 10000;
+            }
+            
+            .admin-btn {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .tab-buttons {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                text-align: left;
+                border-bottom: 1px solid #ddd;
+                border-left: 3px solid transparent;
+            }
+            
+            .tab-btn.active {
+                border-left-color: var(--vermelho);
+                border-bottom-color: #ddd;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
             }
         }
     </style>
@@ -759,7 +872,7 @@
             <h2>Painel Administrativo - Site Principal</h2>
             
             <div class="tab-buttons">
-                <button class="tab-btn active" onclick="openTab('hero-tab')">Hero</button>
+                <button class="tab-btn active" onclick="openTab('hero-tab')">Hero/Banner</button>
                 <button class="tab-btn" onclick="openTab('sobre-tab')">Sobre</button>
                 <button class="tab-btn" onclick="openTab('estrutura-tab')">Estrutura</button>
                 <button class="tab-btn" onclick="openTab('sistemas-tab')">Sistemas</button>
@@ -773,6 +886,28 @@
                 <div class="form-group">
                     <label>Subtítulo:</label>
                     <textarea id="heroSubtitle"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Imagem de Fundo (Banner - Base64):</label>
+                    <textarea id="heroImage" placeholder="Cole o código Base64 da imagem do banner aqui" rows="4"></textarea>
+                    
+                    <!-- Botão de upload de imagem para Base64 -->
+                    <div class="file-input-wrapper">
+                        <div class="file-input-btn">
+                            <i class="fas fa-upload"></i> Selecionar Imagem para Converter em Base64
+                        </div>
+                        <input type="file" id="heroFileInput" accept="image/*">
+                    </div>
+                    
+                    <div class="base64-help">
+                        <strong>Como obter Base64:</strong><br>
+                        1. Use o botão acima para selecionar uma imagem<br>
+                        2. OU vá em <a href="https://www.base64-image.de" target="_blank">base64-image.de</a><br>
+                        3. Faça upload da imagem (1920x1080 pixels ideal)<br>
+                        4. Copie o código Base64<br>
+                        5. Cole aqui
+                    </div>
+                    <img id="heroImagePreview" class="image-preview">
                 </div>
             </div>
 
@@ -788,12 +923,22 @@
                 <div class="form-group">
                     <label>Imagem da Escola (Base64):</label>
                     <textarea id="sobreImage" placeholder="Cole o código Base64 da imagem aqui" rows="4"></textarea>
+                    
+                    <!-- Botão de upload de imagem para Base64 -->
+                    <div class="file-input-wrapper">
+                        <div class="file-input-btn">
+                            <i class="fas fa-upload"></i> Selecionar Imagem para Converter em Base64
+                        </div>
+                        <input type="file" id="sobreFileInput" accept="image/*">
+                    </div>
+                    
                     <div class="base64-help">
                         <strong>Como obter Base64:</strong><br>
-                        1. Vá em <a href="https://www.base64-image.de" target="_blank">base64-image.de</a><br>
-                        2. Faça upload da imagem<br>
-                        3. Copie o código Base64<br>
-                        4. Cole aqui
+                        1. Use o botão acima para selecionar uma imagem<br>
+                        2. OU vá em <a href="https://www.base64-image.de" target="_blank">base64-image.de</a><br>
+                        3. Faça upload da imagem (800x600 pixels ideal)<br>
+                        4. Copie o código Base64<br>
+                        5. Cole aqui
                     </div>
                     <img id="sobreImagePreview" class="image-preview">
                 </div>
@@ -839,18 +984,19 @@
                 <i class="fas fa-fire phoenix-icon"></i>
                 <h1>E.E <span>PEI</span> Jardim Santa Cecília</h1>
             </div>
-            <div class="mobile-menu">
+            <button class="mobile-menu" onclick="toggleMenu()">
                 <i class="fas fa-bars"></i>
-            </div>
-            <nav>
+            </button>
+            <nav id="mainNav">
                 <ul>
-                    <li><a href="#home">Início</a></li>
-                    <li><a href="#sobre">Sobre</a></li>
-                    <li><a href="#estrutura">Estrutura</a></li>
-                    <li><a href="#sistemas">Sistemas</a></li>
-                    <li><a href="jornal.html">Jornal</a></li>
-                    <li><a href="#horarios">Horários</a></li>
-                    <li><a href="#contato">Contato</a></li>
+                    <li><a href="#home" onclick="closeMenu()">Início</a></li>
+                    <li><a href="#sobre" onclick="closeMenu()">Sobre</a></li>
+                    <li><a href="#estrutura" onclick="closeMenu()">Estrutura</a></li>
+                    <li><a href="#sistemas" onclick="closeMenu()">Sistemas</a></li>
+                    <li><a href="jornal.html" onclick="closeMenu()">Jornal</a></li>
+                    <li><a href="blogs.html" onclick="closeMenu()">Blogs dos Clubes</a></li>
+                    <li><a href="#horarios" onclick="closeMenu()">Horários</a></li>
+                    <li><a href="#contato" onclick="closeMenu()">Contato</a></li>
                 </ul>
             </nav>
         </div>
@@ -865,6 +1011,7 @@
                     <i class="fab fa-whatsapp"></i> Matricule seu filho
                 </a>
                 <a href="jornal.html" class="btn btn-jornal">Ver Jornal Escolar</a>
+                <a href="blogs.html" class="btn" style="background: var(--amarelo); color: var(--cinza-escuro);">Blogs dos Clubes</a>
             </div>
         </div>
     </section>
@@ -1051,6 +1198,7 @@
                         <li><a href="#estrutura">Estrutura</a></li>
                         <li><a href="#sistemas">Sistemas</a></li>
                         <li><a href="jornal.html">Jornal</a></li>
+                        <li><a href="blogs.html">Blogs dos Clubes</a></li>
                         <li><a href="#horarios">Horários</a></li>
                         <li><a href="#contato">Contato</a></li>
                     </ul>
@@ -1076,7 +1224,8 @@
         const defaultData = {
             hero: {
                 title: "Bem-vindo à E.E PEI Jardim Santa Cecília",
-                subtitle: "Criando alunos competentes e protagonistas de suas próprias vidas"
+                subtitle: "Criando alunos competentes e protagonistas de suas próprias vidas",
+                image: ""
             },
             sobre: {
                 title: "Sobre Nossa Escola",
@@ -1102,6 +1251,27 @@
             }
         };
 
+        // Funções do Menu Mobile
+        function toggleMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.remove('active');
+        }
+
+        // Fechar menu ao clicar fora
+        document.addEventListener('click', function(event) {
+            const nav = document.getElementById('mainNav');
+            const menuBtn = document.querySelector('.mobile-menu');
+            
+            if (!nav.contains(event.target) && !menuBtn.contains(event.target) && nav.classList.contains('active')) {
+                closeMenu();
+            }
+        });
+
         // Carregar dados
         function loadData() {
             const savedData = localStorage.getItem('siteData');
@@ -1114,6 +1284,13 @@
             document.getElementById('dynamic-sobre-text').innerHTML = data.sobre.text.replace(/\n/g, '<br>');
             document.getElementById('dynamic-estrutura-title').textContent = data.estrutura.title;
             document.getElementById('dynamic-sistemas-title').textContent = data.sistemas.title;
+            
+            // Imagem do banner
+            if (data.hero.image) {
+                document.querySelector('.hero').style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('${data.hero.image}')`;
+            } else {
+                document.querySelector('.hero').style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23424242"/></svg>')`;
+            }
             
             // Imagem da escola
             if (data.sobre.image) {
@@ -1209,13 +1386,18 @@
         function loadAdminData() {
             document.getElementById('heroTitle').value = currentData.hero.title;
             document.getElementById('heroSubtitle').value = currentData.hero.subtitle;
+            document.getElementById('heroImage').value = currentData.hero.image;
             document.getElementById('sobreTitle').value = currentData.sobre.title;
             document.getElementById('sobreText').value = currentData.sobre.text;
             document.getElementById('sobreImage').value = currentData.sobre.image;
             document.getElementById('estruturaTitle').value = currentData.estrutura.title;
             document.getElementById('sistemasTitle').value = currentData.sistemas.title;
             
-            // Preview da imagem
+            // Preview das imagens
+            if (currentData.hero.image) {
+                document.getElementById('heroImagePreview').src = currentData.hero.image;
+                document.getElementById('heroImagePreview').style.display = 'block';
+            }
             if (currentData.sobre.image) {
                 document.getElementById('sobreImagePreview').src = currentData.sobre.image;
                 document.getElementById('sobreImagePreview').style.display = 'block';
@@ -1312,7 +1494,64 @@
             }
         }
 
-        // Preview da imagem em tempo real
+        // Função para converter imagem em Base64
+        function handleImageUpload(input, type) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            // Verificar se o arquivo é uma imagem
+            if (!file.type.match('image.*')) {
+                alert('Por favor, selecione apenas arquivos de imagem.');
+                return;
+            }
+            
+            // Verificar tamanho do arquivo (máximo 2MB)
+            if (file.size > 2 * 1024 * 1024) {
+                alert('A imagem é muito grande. Por favor, selecione uma imagem menor que 2MB.');
+                return;
+            }
+            
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const base64String = e.target.result;
+                
+                if (type === 'hero') {
+                    // É o banner
+                    document.getElementById('heroImage').value = base64String;
+                    document.getElementById('heroImagePreview').src = base64String;
+                    document.getElementById('heroImagePreview').style.display = 'block';
+                } else if (type === 'sobre') {
+                    // É a imagem da escola
+                    document.getElementById('sobreImage').value = base64String;
+                    document.getElementById('sobreImagePreview').src = base64String;
+                    document.getElementById('sobreImagePreview').style.display = 'block';
+                }
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        // Adicionar event listeners para os inputs de arquivo
+        document.getElementById('heroFileInput').addEventListener('change', function() {
+            handleImageUpload(this, 'hero');
+        });
+
+        document.getElementById('sobreFileInput').addEventListener('change', function() {
+            handleImageUpload(this, 'sobre');
+        });
+
+        // Preview das imagens em tempo real
+        document.getElementById('heroImage').addEventListener('input', function() {
+            const preview = document.getElementById('heroImagePreview');
+            if (this.value) {
+                preview.src = this.value;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+
         document.getElementById('sobreImage').addEventListener('input', function() {
             const preview = document.getElementById('sobreImagePreview');
             if (this.value) {
@@ -1326,6 +1565,7 @@
         function saveChanges() {
             currentData.hero.title = document.getElementById('heroTitle').value;
             currentData.hero.subtitle = document.getElementById('heroSubtitle').value;
+            currentData.hero.image = document.getElementById('heroImage').value;
             currentData.sobre.title = document.getElementById('sobreTitle').value;
             currentData.sobre.text = document.getElementById('sobreText').value;
             currentData.sobre.image = document.getElementById('sobreImage').value;
@@ -1359,11 +1599,6 @@
                 closeAdmin();
             }
         }
-
-        // Menu mobile
-        document.querySelector('.mobile-menu').addEventListener('click', function() {
-            document.querySelector('nav ul').classList.toggle('active');
-        });
 
         // Scroll suave
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
